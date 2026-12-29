@@ -1,0 +1,22 @@
+:root { --ink:#12343b; --bg:#eef6f4; --card:#fff; --teal:#0f766e; --due:#f2a900; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:1rem 5%; background:var(--ink); color:#fff; }
+header a { color:#fff; margin-right:1rem; }
+main { max-width:52rem; margin:auto; padding:1rem; }
+a { color:var(--teal); }
+button, .button { background:var(--teal); color:#fff; border:0; border-radius:6px; padding:.5rem .9rem; font:inherit; cursor:pointer; text-decoration:none; }
+button.quiet { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+.flash { background:#fff3cd; padding:.75rem; border-radius:6px; }
+.doses { list-style:none; padding:0; }
+.doses li { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; background:var(--card); padding:1rem; margin-bottom:.6rem; border-left:8px solid #b6cfca; }
+.doses li.due { border-color:var(--due); }
+.doses li.taken { border-color:var(--teal); }
+.doses time { font-size:1.6rem; font-weight:700; }
+.doses form { margin-left:auto; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:var(--card); }
+th, td { text-align:left; padding:.6rem; border-bottom:1px solid #d5e5e1; }
+td form { display:inline; }
+.fields { display:grid; gap:.8rem; max-width:28rem; }
+input, textarea { display:block; width:100%; padding:.5rem; font:inherit; }
