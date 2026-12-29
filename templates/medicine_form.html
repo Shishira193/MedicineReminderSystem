@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Edit medicine' if editing else 'Add medicine' }}</h1>
+<form method="post" class="fields">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Name <input name="name" value="{{ medicine['name'] }}" required></label>
+  <label>Dosage <input name="dosage" value="{{ medicine['dosage'] }}" placeholder="As written on your prescription" required></label>
+  <label>Times (24-hour, comma separated) <input name="times" value="{{ medicine['times'] }}" placeholder="08:00, 20:00" required></label>
+  <label>Start date <input type="date" name="start_date" value="{{ medicine['start_date'] }}" required></label>
+  <label>End date (optional) <input type="date" name="end_date" value="{{ medicine['end_date'] or '' }}"></label>
+  <label>Notes <textarea name="notes" placeholder="After food">{{ medicine['notes'] }}</textarea></label>
+  <button>Save medicine</button>
+</form>
+{% endblock %}

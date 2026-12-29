@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>History</h1>
+<div class="scroll"><table>
+  <tr><th>Date</th><th>Time</th><th>Medicine</th><th>Dosage</th><th>Status</th></tr>
+  {% for r in records %}
+  <tr><td>{{ r.dose_date }}</td><td>{{ r.dose_time }}</td><td>{{ r.name }}</td><td>{{ r.dosage }}</td><td>{{ r.status|capitalize }}</td></tr>
+  {% else %}<tr><td colspan="5">Nothing logged yet. Mark a dose on the Today page.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

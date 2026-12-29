@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ today.strftime('%A, %d %B') }}</h1>
+<p>{{ taken }} of {{ doses|length }} doses taken.</p>
+<button id="notify" type="button">Turn on reminders</button>
+<ul class="doses">
+  {% for d in doses %}
+  <li class="{{ d.status }}" data-time="{{ d.time }}" data-label="{{ d.name }} ({{ d.dosage }})">
+    <time>{{ d.time }}</time>
+    <div><strong>{{ d.name }}</strong> {{ d.dosage }}<br><small>{{ d.status|capitalize }}{% if d.notes %}. {{ d.notes }}{% endif %}</small></div>
+    <form method="post" action="{{ url_for('log_dose', med_id=d.id) }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <input type="hidden" name="time" value="{{ d.time }}">
+      <button name="status" value="taken">Taken</button>
+      <button name="status" value="skipped" class="quiet">Skip</button>
+    </form>
+  </li>
+  {% else %}
+  <li>No doses today. <a href="{{ url_for('medicine_form') }}">Add a medicine</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}
